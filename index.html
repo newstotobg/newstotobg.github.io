@@ -1,160 +1,226 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
   <meta charset="UTF-8" />
-  <title>Your Name | News Links</title>
+  <title>news.toto.bg | Новини</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <style>
-    /* Basic styling */
     :root {
-      --bg: #020617;
-      --card: #0b1120;
-      --accent: #22c55e;
-      --text-main: #e5e7eb;
-      --text-muted: #9ca3af;
+      --bg: #071b3a;
+      --card: #102b50;
+      --accent: #ff7900;
+      --accent-hover: #ff941f;
+      --text-main: #ffffff;
+      --text-muted: #b7c8df;
+      --border: rgba(255, 255, 255, 0.15);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1d283a 0, #020617 55%);
+      background: radial-gradient(circle at top, #174578 0, #071b3a 65%);
       color: var(--text-main);
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
+
     .container {
       width: 100%;
-      max-width: 520px;
-      padding: 32px 18px 44px;
+      max-width: 600px;
+      padding: 36px 18px 44px;
       text-align: center;
     }
+
     .avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 999px;
-      border: 2px solid var(--accent);
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
       object-fit: cover;
-      margin-bottom: 10px;
+      object-position: center;
+      margin-bottom: 16px;
+      box-shadow: 0 0 25px rgba(255, 121, 0, 0.25);
     }
+
     h1 {
       margin: 0;
-      font-size: 1.5rem;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
     }
+
+    h1 span {
+      color: var(--accent);
+    }
+
     .bio {
-      margin: 6px 0 18px;
+      margin: 10px 0 24px;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 1rem;
+      line-height: 1.6;
     }
+
     .section-title {
-      margin: 16px 0 10px;
+      margin: 28px 0 12px;
       font-size: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
     }
+
     .links {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       margin-top: 4px;
     }
+
     .link {
       display: block;
       text-align: left;
-      padding: 11px 14px;
+      padding: 16px 18px;
       border-radius: 14px;
-      background: rgba(11, 17, 32, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(16, 43, 80, 0.95);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       text-decoration: none;
       color: var(--text-main);
-      transition: transform .08s ease, box-shadow .08s ease, border-color .08s ease, background .08s ease;
-      font-size: 0.92rem;
+      transition: transform 0.15s ease,
+                  box-shadow 0.15s ease,
+                  border-color 0.15s ease,
+                  background 0.15s ease;
+      font-size: 0.95rem;
     }
+
     .link:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       border-color: var(--accent);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
-      background: #020617;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      background: #173a66;
     }
+
     .link-title {
-      font-weight: 600;
+      font-weight: 700;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
+      line-height: 1.5;
     }
+
     .link-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
+
     .tag {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.7rem;
-      border: 1px solid rgba(148, 163, 184, .7);
+      background: var(--accent);
+      color: #071b3a;
+      font-weight: 800;
       margin-left: 6px;
     }
+
     .footer {
-      margin-top: 22px;
-      font-size: 0.75rem;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f4f4f5;
-        --card: #ffffff;
-        --text-main: #020617;
-        --text-muted: #6b7280;
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 28px 14px 36px;
       }
-      body { background: var(--bg); color: var(--text-main); }
-      .link { background: var(--card); border-color: #e5e7eb; }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
 
-    <!-- Optional avatar (replace with your own image URL) -->
-    <img class="avatar" src="https://via.placeholder.com/150" alt="Your avatar">
+    <img
+      class="avatar"
+      src="https://uploads.rabonatech.com/373f7581-f62e-4746-b724-4d258a154db9-1920x1080.webp"
+      alt="news.toto.bg"
+    />
 
-    <h1>Your Name</h1>
-    <p class="bio">Latest news, articles and updates I recommend. Updated regularly.</p>
+    <h1>news.<span>toto.bg</span></h1>
 
-    <p class="section-title">Featured news</p>
+    <p class="bio">
+      Новини, истории и интересни събития.
+      Всичко важно на едно място.
+    </p>
+
+    <p class="section-title">Водещи новини</p>
+
     <div class="links">
-      <!-- Example news items – edit these -->
-      <a class="link" href="https://example.com/news-1" target="_blank">
+
+      <a class="link" href="#" target="_blank">
         <span class="link-title">
-          Big Story Headline Goes Here
-          <span class="tag">Top</span>
+          Заглавие на водещата новина
+          <span class="tag">ТОП</span>
         </span>
-        <span class="link-meta">Source Name • Jan 1, 2025</span>
+        <span class="link-meta">Източник • Дата</span>
       </a>
 
-      <a class="link" href="https://example.com/news-2" target="_blank">
+      <a class="link" href="#" target="_blank">
         <span class="link-title">
-          Another Important Article
+          Заглавие на втората новина
         </span>
-        <span class="link-meta">Source Name • Jan 2, 2025</span>
+        <span class="link-meta">Източник • Дата</span>
       </a>
+
     </div>
 
-    <p class="section-title">More links</p>
+    <p class="section-title">Още новини и полезни линкове</p>
+
     <div class="links">
-      <a class="link" href="https://example.com/news-3" target="_blank">
-        <span class="link-title">Background / explainer article</span>
-        <span class="link-meta">Deep dive • Long read</span>
+
+      <a class="link" href="#" target="_blank">
+        <span class="link-title">
+          Анализ и подробности
+        </span>
+        <span class="link-meta">Повече информация</span>
       </a>
 
-      <a class="link" href="https://example.com" target="_blank">
-        <span class="link-title">My website / blog</span>
-        <span class="link-meta">More content & archives</span>
+      <a class="link" href="https://www.toto.bg/" target="_blank">
+        <span class="link-title">
+          Български спортен тотализатор
+        </span>
+        <span class="link-meta">Официален сайт</span>
       </a>
+
     </div>
 
     <div class="footer">
-      Curated by Your Name • Last updated: Jan 1, 2025
+      news.toto.bg • Новини и актуална информация
     </div>
+
   </div>
 </body>
 </html>
